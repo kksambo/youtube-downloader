@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tape — YouTube downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="film" aria-hidden="true">
+      <div class="film__track"></div>
+    </div>
+
+    <main class="stage">
+      <header class="brand">
+        <p class="brand__mark">Tape</p>
+        <h1 class="brand__line">Save the clip. Keep the file.</h1>
+        <p class="brand__sub">
+          Paste a YouTube link. Download video or audio to your machine.
+        </p>
+      </header>
+
+      <form class="panel" id="form" autocomplete="off">
+        <label class="field">
+          <span class="field__label">YouTube URL</span>
+          <input
+            id="url"
+            name="url"
+            type="url"
+            required
+            spellcheck="false"
+            placeholder="https://www.youtube.com/watch?v=…"
+          />
+        </label>
+
+        <div class="row">
+          <label class="field field--half">
+            <span class="field__label">Quality</span>
+            <select id="quality" name="quality">
+              <option value="best">Best available</option>
+              <option value="1080">1080p</option>
+              <option value="720" selected>720p</option>
+              <option value="480">480p</option>
+              <option value="audio">Audio only</option>
+            </select>
+          </label>
+
+          <label class="field field--half" id="audioWrap" hidden>
+            <span class="field__label">Audio format</span>
+            <select id="audioFormat" name="audio_format">
+              <option value="mp3" selected>MP3</option>
+              <option value="m4a">M4A</option>
+              <option value="opus">Opus</option>
+              <option value="wav">WAV</option>
+            </select>
+          </label>
+
+          <label class="check field--half" id="subsWrap">
+            <input type="checkbox" id="subtitles" name="subtitles" />
+            <span>English subtitles</span>
+          </label>
+        </div>
+
+        <button class="cta" type="submit" id="submit">
+          <span class="cta__text">Download</span>
+          <span class="cta__arrow" aria-hidden="true">→</span>
+        </button>
+
+        <div class="status" id="status" hidden>
+          <div class="status__meta">
+            <span id="statusMsg">Starting…</span>
+            <span id="statusPct">0%</span>
+          </div>
+          <div class="bar" aria-hidden="true">
+            <div class="bar__fill" id="barFill"></div>
+          </div>
+          <p class="status__detail" id="statusDetail"></p>
+          <a class="file-link" id="fileLink" hidden>Save file to downloads</a>
+        </div>
+      </form>
+
+      <p class="note">
+        Only download content you have the right to keep. Respect copyright and
+        YouTube’s terms.
+      </p>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
