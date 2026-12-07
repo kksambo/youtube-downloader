@@ -211,8 +211,12 @@ def get_file(job_id: str) -> FileResponse:
 
 
 if __name__ == "__main__":
+    import os
+
     import uvicorn
 
     DOWNLOADS.mkdir(parents=True, exist_ok=True)
-    print("Tape → http://127.0.0.1:8000")
-    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=False)
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "8000"))
+    print(f"Tape → http://{host}:{port}")
+    uvicorn.run("app:app", host=host, port=port, reload=False)

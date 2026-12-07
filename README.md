@@ -26,6 +26,19 @@ python app.py
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000), paste a YouTube URL, choose quality, and download as MP4.
 
+## Deploy on Render
+
+1. Go to [Render Dashboard](https://dashboard.render.com) → **New** → **Blueprint**
+2. Connect `kksambo/youtube-downloader` and apply `render.yaml`
+3. Or create a **Web Service** manually:
+   - Runtime: **Docker**
+   - Repo: `kksambo/youtube-downloader`
+   - Branch: `main`
+
+The Dockerfile installs Python, ffmpeg, and Node (needed by yt-dlp).
+
+**Note:** YouTube often blocks datacenter IPs, so some downloads may fail on Render even when they work locally. Free instances also sleep when idle.
+
 ## CLI
 
 ```bash
